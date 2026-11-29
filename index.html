@@ -5,7 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/x-icon" href="%BASE_URL%favicon.ico" />
     <meta name="theme-color" content="#001E2B" />
-    <!-- 글꼴: 한글 Pretendard(필요한 글자만 받는 dynamic subset), 덱의 Special Gothic Condensed · Source Code Pro -->
+    <!-- 글꼴: 영문 Special Gothic · Special Gothic Condensed One(공식 디자인 자료), 한글 Pretendard(필요한 글자만 받는 dynamic subset) -->
+    <!-- 히어로 배경(첫 화면에서 가장 큰 이미지)을 먼저 받습니다. 화면 폭에 맞는 파일 하나만 받습니다. -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/avif"
+      href="%BASE_URL%assets/backgrounds/hero-mobile.avif"
+      media="(max-width: 1023px)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/avif"
+      imagesrcset="%BASE_URL%assets/backgrounds/hero-1280.avif 1280w, %BASE_URL%assets/backgrounds/hero-1920.avif 1920w"
+      imagesizes="72vw"
+      media="(min-width: 1024px)"
+      fetchpriority="high"
+    />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,7 +33,7 @@
     />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600&family=Special+Gothic+Condensed+One&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Special+Gothic:wght@400..700&family=Special+Gothic+Condensed+One&display=swap"
     />
 
     <title>MongoDB Developers KR — MongoDB 한국 개발자 모임</title>

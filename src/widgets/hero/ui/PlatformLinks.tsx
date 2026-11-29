@@ -7,9 +7,9 @@ import { platformList } from '@shared/content'
  * 순서와 문구는 content/site.json 의 platforms 를 따릅니다.
  */
 export const PlatformLinks = () => (
-  <nav aria-label="커뮤니티 플랫폼" className="mx-auto max-w-5xl">
-    {/* 줄이 넘칠 때 남는 칩이 가운데에 오도록 grid 대신 flex-wrap 을 씁니다. */}
-    <ul className="flex flex-wrap justify-center gap-3">
+  <nav aria-label="커뮤니티 플랫폼">
+    {/* 히어로 글자와 같이 왼쪽부터 놓습니다. 모바일에서 혼자 남는 마지막 칩은 한 줄을 다 씁니다. */}
+    <ul className="flex flex-wrap gap-3">
       {platformList.map((platform) => {
         const Icon = platformIcons[platform.id]
         return (

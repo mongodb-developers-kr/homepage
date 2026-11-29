@@ -113,6 +113,25 @@
     overflow-wrap: break-word;
   }
 
+  /*
+   * 제목 굵기 보정. Special Gothic 과 Pretendard 는 둘 다 가변 글꼴이라 'wght' 값이 함께 적용되는데,
+   * Special Gothic 은 700 에서 멈추고 Pretendard 는 780 까지 올라갑니다.
+   * 같은 700 에서 한글이 한 단계 가벼워 보이는 차이를 이렇게 맞춥니다. (영문 700 / 한글 780)
+   */
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-bold {
+    font-variation-settings: 'wght' 780;
+  }
+  /* 제목 안이라도 굵기를 따로 지정한 요소(배지 등)는 그 굵기를 그대로 씁니다. */
+  .font-normal,
+  .font-medium,
+  .font-semibold {
+    font-variation-settings: normal;
+  }
+
   /* #events 같은 앵커로 이동할 때 고정 헤더(h-20 = 80px)에 제목이 가려지지 않게 합니다. */
   section[id] {
     scroll-margin-top: 80px;

@@ -26,7 +26,7 @@ export const QnAList = () => {
               <span
                 aria-hidden
                 className={cn(
-                  'flex-shrink-0 font-mono text-2xl font-bold transition-all duration-300',
+                  'flex-shrink-0 text-2xl font-medium tracking-widest transition-all duration-300',
                   isOpen ? 'text-accent' : 'text-accent/60',
                 )}
               >

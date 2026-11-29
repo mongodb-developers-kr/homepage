@@ -59,7 +59,9 @@ export default {
         },
       },
       fontFamily: {
+        // 영문은 공식 디자인 자료의 Special Gothic, 한글은 Pretendard 로 글자 단위로 넘어갑니다.
         sans: [
+          '"Special Gothic"',
           '"Pretendard Variable"',
           'Pretendard',
           '-apple-system',
@@ -69,10 +71,7 @@ export default {
           '"Noto Sans KR"',
           'sans-serif',
         ],
-        /** { } 코드 장식, 날짜·시간 */
-        // Source Code Pro 에는 한글이 없어, 한글은 Pretendard 로 넘깁니다. (빠뜨리면 요일 등이 □ 로 보일 수 있음)
-        mono: ['"Source Code Pro"', '"Pretendard Variable"', 'Pretendard', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
-        /** 영문 대문자 라벨·숫자 (덱의 Special Gothic). 한글이 섞이면 Pretendard 로 넘어갑니다. */
+        /** 헤드라인용 영문 대문자 라벨·숫자 (공식 디자인 자료의 Special Gothic Condensed One, 굵기 400 하나). 한글은 Pretendard */
         display: ['"Special Gothic Condensed One"', '"Pretendard Variable"', 'Pretendard', 'sans-serif'],
       },
     },

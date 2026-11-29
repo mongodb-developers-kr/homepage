@@ -40,11 +40,11 @@ const EventRow = ({ event }: { event: EventContent }) => {
 
   return (
     <li className="grid gap-x-8 gap-y-3 border-t border-line py-6 md:grid-cols-[6.5rem_1fr_auto]">
-      <p className="font-mono">
-        <span className="text-xl font-semibold">
+      <p className="flex items-baseline gap-2">
+        <span className="font-display text-3xl leading-none">
           {month}.{day}
         </span>
-        <span className="ml-2 text-sm text-fg-subtle">{weekday}</span>
+        <span className="text-sm text-fg-subtle">{weekday}</span>
       </p>
 
       <div className="min-w-0">
@@ -142,7 +142,7 @@ export const EventArchive = () => {
             )}
           >
             {f === 'all' ? '전체' : EventCategoryText[f]}
-            <span className="ml-1.5 font-mono font-normal opacity-70">
+            <span className="ml-1.5 font-normal tabular-nums opacity-70">
               {counts.get(f)}
             </span>
           </button>

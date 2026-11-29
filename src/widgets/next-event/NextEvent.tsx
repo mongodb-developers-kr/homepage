@@ -19,18 +19,22 @@ const Details = ({ event }: { event: EventContent }) => {
 
   return (
     <div className="rounded-2xl bg-surface-raised p-6 md:p-8">
-      <p className="font-mono text-sm font-medium text-fg-muted">{year}</p>
-      <p className="mb-6 font-mono text-5xl font-semibold tracking-tight">
-        {month}.{day}
-        <span className="ml-3 align-middle font-sans text-2xl font-bold">
-          ({weekday})
+      <p className="font-display text-lg tracking-widest text-fg-muted">
+        {year}
+      </p>
+      <p className="mb-6 flex items-baseline gap-3">
+        <span className="font-display text-7xl leading-none">
+          {month}.{day}
         </span>
+        <span className="text-2xl font-bold">({weekday})</span>
       </p>
 
       <ul className="mb-8 space-y-3 text-fg-muted">
         <li className="flex items-center gap-3">
           <FiClock size={18} aria-hidden className="flex-shrink-0" />
-          <span className="font-mono">{event.time}</span>
+          <span className="font-display text-xl tracking-wide">
+            {event.time}
+          </span>
         </li>
         <li className="flex items-start gap-3">
           <FiMapPin size={18} aria-hidden className="mt-1 flex-shrink-0" />
@@ -78,7 +82,7 @@ const Upcoming = ({ event }: { event: EventContent }) => (
       <ul className="space-y-2 text-lg text-fg-muted">
         {event.description.map((line) => (
           <li key={line} className="flex gap-3">
-            <span aria-hidden className="font-mono font-semibold">
+            <span aria-hidden className="font-semibold">
               -
             </span>
             <span>{line}</span>
