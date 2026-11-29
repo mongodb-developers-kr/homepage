@@ -19,7 +19,7 @@ export const EventTypeText: Record<EventType, string> = {
 
 export const EventCategoryText: Record<EventCategory, string> = {
   meetup: '밋업',
-  skillsSession: '기술 세션',
+  skillsSession: 'Skills 세션',
   ama: 'AMA',
   other: '기타',
 }
