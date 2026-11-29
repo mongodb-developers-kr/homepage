@@ -7,6 +7,7 @@ const NAV_ITEMS = [
   // 모임 섹션을 가려둔 동안 함께 뺍니다. (LandingPage 참고)
   // { id: 'groups', label: 'Groups' },
   { id: 'events', label: 'Events' },
+  { id: 'join', label: 'Join' },
   { id: 'qna', label: 'Q & A' },
   { id: 'partners', label: 'Partners' },
 ]

@@ -42,6 +42,44 @@
     "codeOfConduct": "https://www.mongodb.com/community-code-of-conduct",
     "meetupPastEvents": "https://www.meetup.com/mongodb-usergroup-seoul/events/past/"
   },
+  "participation": [
+    {
+      "title": "지난 발표 둘러보기",
+      "description": "지금까지 밋업에서 나온 발표 자료를 모아두었습니다. 어떤 이야기가 오가는지 먼저 살펴보세요.",
+      "target": "archive",
+      "cta": "자료 아카이브 열기"
+    },
+    {
+      "title": "다음 밋업 알림 받기",
+      "description": "Luma에서 MUG Seoul을 구독하면 새 일정이 열릴 때 바로 알림을 받을 수 있습니다.",
+      "target": "luma",
+      "cta": "Luma에서 구독하기"
+    },
+    {
+      "title": "Slack에서 대화하기",
+      "description": "질문, 행사 공지, 자료 공유가 이루어지는 곳입니다. 가입만 해두어도 소식을 놓치지 않습니다.",
+      "target": "slack",
+      "cta": "Slack 워크스페이스 가입하기"
+    },
+    {
+      "title": "발표하기",
+      "description": "완성된 발표가 아니어도 괜찮습니다. 짧은 사례 공유, 시행착오, MongoDB를 쓰며 겪은 모든 경험을 환영합니다.",
+      "target": "speakerForm",
+      "cta": "발표 제안하기"
+    },
+    {
+      "title": "장소·후원으로 함께하기",
+      "description": "밋업 장소를 제공하거나 행사를 후원하고 싶으시다면 알려주세요.",
+      "target": "partnershipForm",
+      "cta": "협업·후원 제안하기"
+    },
+    {
+      "title": "이 사이트 함께 만들기",
+      "description": "행사 정보와 Q&A는 JSON 파일로 관리됩니다. React를 몰라도 Pull Request 하나로 기여할 수 있습니다.",
+      "target": "github",
+      "cta": "GitHub 저장소 열기"
+    }
+  ],
   "resources": [
     {
       "label": "MongoDB 공식 문서",

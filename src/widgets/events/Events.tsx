@@ -1,35 +1,31 @@
 import { site } from '@shared/content'
-import { LinkButton } from '@shared/ui/Button'
 import { SectionHeader } from '@shared/ui/SectionHeader'
-import { FiPlus } from 'react-icons/fi'
-import { EventsGrid } from './ui/EventsGrid'
+import { FiArrowUpRight } from 'react-icons/fi'
+import { EventArchive } from './ui/EventArchive'
 
+/** 지금까지의 행사 기록. 읽는 영역이라 밝은 섹션(mist)으로 둡니다. */
 export const Events = () => {
   return (
-    <section id="events" className="relative isolate py-24 bg-surface -mt-px">
+    <section id="events" className="theme-light relative isolate py-24">
       <div className="container mx-auto px-4">
-        <div className="mb-16">
-          <SectionHeader index={1} label="Events" title="이벤트" />
-          <p className="text-fg-muted mb-6">
+        <div className="mb-12 max-w-3xl">
+          <SectionHeader index={2} label="Archive" title="행사 아카이브" />
+          <p className="text-fg-muted">
             MongoDB Developers KR에서 진행한 공식 밋업과 기술 세션을 모았습니다.
+            발표 자료는{' '}
+            <a
+              href={site.platforms.archive.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-0.5 font-semibold text-accent underline-offset-4 hover:underline"
+            >
+              자료 아카이브
+              <FiArrowUpRight size={14} aria-hidden />
+            </a>
+            에서 볼 수 있습니다.
           </p>
-          <p className="text-fg/90 mb-6">
-            경험을 공유하고 피드백을 나누고 싶으신가요? <br />
-            완성된 발표가 아니어도 괜찮습니다. 짧은 사례 공유, 시행착오, MongoDB
-            를 사용하며 경험한 모든 것을 환영합니다.
-          </p>
-
-          <LinkButton
-            href={site.links.speakerForm}
-            external
-            variant="outline"
-            className="w-fit bg-surface-raised text-fg hover:bg-action hover:text-action-fg hover:border-accent"
-          >
-            <FiPlus size={20} />
-            발표 제안하기
-          </LinkButton>
         </div>
-        <EventsGrid />
+        <EventArchive />
       </div>
     </section>
   )

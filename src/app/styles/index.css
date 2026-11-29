@@ -89,4 +89,9 @@
     word-break: keep-all;
     overflow-wrap: break-word;
   }
+
+  /* #events 같은 앵커로 이동할 때 고정 헤더(h-20 = 80px)에 제목이 가려지지 않게 합니다. */
+  section[id] {
+    scroll-margin-top: 80px;
+  }
 }

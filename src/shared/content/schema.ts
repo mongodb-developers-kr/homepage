@@ -110,6 +110,30 @@ const platformSchema = z.object({
   url: z.url(),
 })
 
+/**
+ * "참여 방법" 항목이 가리킬 수 있는 곳.
+ * platforms 의 키 또는 links 의 폼 키입니다. 주소는 여기 적지 않고 이름으로만 가리킵니다.
+ */
+export const participationTargets = [
+  'slack',
+  'luma',
+  'linkedin',
+  'archive',
+  'github',
+  'speakerForm',
+  'questionForm',
+  'partnershipForm',
+] as const
+
+const participationSchema = z.object({
+  title: z.string().min(1),
+  description: z.string().min(1),
+  /** 어디로 보낼지. platforms 또는 links 의 키 */
+  target: z.enum(participationTargets),
+  /** 버튼 문구. 목적지가 드러나게 적어주세요. */
+  cta: z.string().min(1),
+})
+
 export const siteSchema = z.object({
   name: z.string().min(1),
   tagline: z.string().min(1),
@@ -137,6 +161,8 @@ export const siteSchema = z.object({
     /** Luma 로 옮기기 전(2026-10 MeetUp #6 까지)의 행사 기록 */
     meetupPastEvents: z.url(),
   }),
+  /** "참여 방법" 섹션. 가벼운 참여부터 깊은 참여 순서로 적어주세요. */
+  participation: z.array(participationSchema).min(1),
   resources: z
     .array(z.object({ label: z.string().min(1), href: z.url() }))
     .min(1),
@@ -149,6 +175,7 @@ export type PartnerContent = z.infer<typeof partnerSchema>
 export type SiteContent = z.infer<typeof siteSchema>
 export type PlatformId = keyof SiteContent['platforms']
 export type PlatformContent = SiteContent['platforms'][PlatformId]
+export type ParticipationContent = SiteContent['participation'][number]
 
 export const contentSchemas = {
   'events.json': eventsSchema,

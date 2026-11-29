@@ -5,10 +5,10 @@ import { QnAList } from './ui/QnAList'
 
 export const QnA = () => {
   return (
-    <section id="qna" className="relative isolate py-24 bg-surface -mt-px">
+    <section id="qna" className="theme-light relative isolate py-24">
       <div className="container mx-auto px-4">
         <div className="mb-16 text-center">
-          <SectionHeader index={2} label="FAQ" title="자주 묻는 질문" align="center" />
+          <SectionHeader index={4} label="FAQ" title="자주 묻는 질문" align="center" />
           <p className="text-fg-muted text-lg max-w-2xl mx-auto">
             MongoDB Developers KR에 관심을 가지신 분들이 <br />
             자주 궁금해하시는 질문들을 정리해봤습니다.

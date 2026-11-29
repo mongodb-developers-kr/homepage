@@ -1,7 +1,7 @@
 import {
   type EventContent,
-  formatEventDate,
   getEventStatus,
+  heldEventCount,
   nextEvent,
   site,
 } from '@shared/content'
@@ -10,38 +10,6 @@ import { LinkButton } from '@shared/ui/Button'
 import { FiArrowRight, FiCalendar, FiMessageSquare } from 'react-icons/fi'
 import { HeroBands } from './ui/HeroBands'
 import { PlatformLinks } from './ui/PlatformLinks'
-
-const badgeClassName =
-  'flex flex-col sm:flex-row items-center gap-x-3 gap-y-1 rounded-full border border-accent/40 bg-accent/5 px-5 py-3 text-sm text-fg/90'
-
-const NextEventBadge = ({ event }: { event: EventContent }) => {
-  const content = (
-    <>
-      <span className="flex items-center gap-2 text-accent font-semibold">
-        <FiCalendar size={16} />
-        다음 밋업
-      </span>
-      <span>
-        {formatEventDate(event.date)} · {event.location}
-      </span>
-      <span className="text-fg font-medium">{event.title}</span>
-    </>
-  )
-
-  if (!event.link) return <div className={badgeClassName}>{content}</div>
-
-  // 링크로 두어야 모바일에서 길게 눌러 공유·복사할 수 있습니다.
-  return (
-    <a
-      href={event.link}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`${badgeClassName} hover:border-accent transition-colors`}
-    >
-      {content}
-    </a>
-  )
-}
 
 /** 지금 신청할 수 있는 다음 행사. 있으면 히어로의 첫 번째 버튼이 신청 버튼이 됩니다. */
 const registrableEvent: (EventContent & { link: string }) | undefined =
@@ -110,17 +78,17 @@ export const Hero = () => {
           )}
         </div>
 
-        <div className="mt-12 flex justify-center">
-          {nextEvent ? (
-            <NextEventBadge event={nextEvent} />
-          ) : (
-            <p className="flex items-center gap-2 rounded-full border border-line bg-fg/5 px-5 py-3 text-sm text-fg-muted">
-              <FiCalendar size={16} />
-              다음 밋업을 준비하고 있습니다. 일정이 확정되면 Slack에서 가장 먼저
-              안내드립니다.
-            </p>
-          )}
-        </div>
+        {/* 예전 통계 섹션을 한 줄로 줄였습니다. 행사 수는 이미 열린 행사만 셉니다. */}
+        <p className="mt-10 text-sm text-fg-muted">
+          <Braces className="font-mono">
+            멤버<Punct>:</Punct> <strong className="text-fg">{site.memberCount}+</strong>
+            <Punct>,</Punct> 열린 행사<Punct>:</Punct>{' '}
+            <strong className="text-fg">{heldEventCount}회</strong>
+          </Braces>
+          <span className="mt-1 block text-xs text-fg-subtle">
+            멤버 수는 {site.memberCountNote}
+          </span>
+        </p>
 
         <div className="mt-12">
           <PlatformLinks />

@@ -12,6 +12,7 @@ import siteJson from '@content/site.json'
 import type {
   EventContent,
   GroupContent,
+  ParticipationContent,
   PartnerContent,
   PlatformContent,
   PlatformId,
@@ -62,6 +63,35 @@ export const nextEvent = [...upcomingEvents].sort((a, b) =>
   a.date.localeCompare(b.date),
 )[0] as EventContent | undefined
 
+/** 이미 열린 행사 수. 아직 열리지 않은 행사는 세지 않습니다. */
+export const heldEventCount = events.filter(
+  (event) => getEventStatus(event) === 'closed',
+).length
+
+/** 행사 아카이브에 보일 목록 (최신순). 히어로 다음 섹션에 크게 보이는 nextEvent 는 뺍니다. */
+export const archiveEvents = events.filter((event) => event !== nextEvent)
+
+/** "참여 방법" 항목의 target 을 실제 주소로 바꿉니다. */
+export const resolveParticipationUrl = (
+  target: ParticipationContent['target'],
+): string =>
+  target in site.platforms
+    ? site.platforms[target as PlatformId].url
+    : site.links[target as Exclude<typeof target, PlatformId>]
+
+/** 'YYYY-MM-DD' → { month: '12', day: '15', weekday: '화' } (한국 시간 기준) */
+export const eventDateParts = (date: string) => {
+  const d = new Date(`${date}T00:00:00+09:00`)
+  const part = (options: Intl.DateTimeFormatOptions) =>
+    d.toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul', ...options })
+  return {
+    year: date.slice(0, 4),
+    month: date.slice(5, 7),
+    day: date.slice(8, 10),
+    weekday: part({ weekday: 'short' }),
+  }
+}
+
 /** 'YYYY-MM-DD' → '2026년 12월 15일' */
 export const formatEventDate = (date: string) =>
   new Date(`${date}T00:00:00+09:00`).toLocaleDateString('ko-KR', {
@@ -77,6 +107,7 @@ export const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`
 export type {
   EventContent,
   GroupContent,
+  ParticipationContent,
   PartnerContent,
   PlatformContent,
   PlatformId,

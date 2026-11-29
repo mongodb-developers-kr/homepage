@@ -21,6 +21,9 @@ MongoDB 한국 개발자 모임의 공식 홈페이지입니다.
 적힌 순서대로 화면에 나오고, `purpose` 는 칩에 그대로 보이는 한 줄 설명입니다.
 주소가 바뀌면 이 한 곳만 고치면 됩니다.
 
+`site.json` 의 `participation` 은 "참여 방법" 섹션의 카드입니다. 적힌 순서대로 01, 02 … 번호가 붙습니다.
+`target` 에는 주소 대신 `platforms` 나 `links` 의 키(`slack`, `speakerForm` 등)를 적습니다.
+
 각 파일의 형식은 `src/shared/content/schema.ts` 에 정의되어 있습니다.
 형식이 맞지 않으면 **빌드가 실패하면서 어디가 잘못됐는지 알려줍니다.**
 

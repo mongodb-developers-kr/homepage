@@ -7,11 +7,11 @@ export const Partners = () => {
   return (
     <section
       id="partners"
-      className="theme-light relative isolate py-24 -mt-px text-center"
+      className="theme-light relative isolate py-24 text-center border-t border-line"
     >
       <div className="container mx-auto px-4">
         <SectionHeader
-          index={3}
+          index={5}
           label="Partners"
           title="밋업 콜라보 및 후원 파트너"
           align="center"
