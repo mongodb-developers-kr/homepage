@@ -30,7 +30,7 @@ const EventCard = ({ event }: { event: Event }) => {
   const isUpcoming = status === 'open' || status === 'preparation'
 
   return (
-    <Card className="flex flex-col h-full bg-bg-tertiary border-border">
+    <Card className="flex flex-col h-full bg-surface-raised border-line">
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <span
           className={cn(
@@ -40,10 +40,10 @@ const EventCard = ({ event }: { event: Event }) => {
         >
           {EventDescription[status]}
         </span>
-        <span className="text-[11px] font-bold tracking-wider px-2 py-1 rounded-full bg-primary/10 text-text-primary border border-secondary">
+        <span className="text-[11px] font-bold tracking-wider px-2 py-1 rounded-full bg-accent/10 text-fg border border-line-strong">
           {EventTypeText[event.type]}
         </span>
-        <span className="text-[11px] font-bold tracking-wider px-2 py-1 rounded-full bg-primary/10 text-text-primary border border-secondary">
+        <span className="text-[11px] font-bold tracking-wider px-2 py-1 rounded-full bg-accent/10 text-fg border border-line-strong">
           {EventCategoryText[event.category]}
         </span>
       </div>
@@ -52,10 +52,10 @@ const EventCard = ({ event }: { event: Event }) => {
         {event.title}
       </h3>
 
-      <ul className="mb-6 space-y-1 text-gray-400 text-sm">
+      <ul className="mb-6 space-y-1 text-fg-muted text-sm">
         {event.description.map((line) => (
           <li key={line} className="flex gap-2">
-            <span aria-hidden className="text-primary/60">
+            <span aria-hidden className="text-accent/60">
               ·
             </span>
             <span>{line}</span>
@@ -63,7 +63,7 @@ const EventCard = ({ event }: { event: Event }) => {
         ))}
       </ul>
 
-      <div className="mt-auto space-y-3 pt-2 text-sm text-gray-400">
+      <div className="mt-auto space-y-3 pt-2 text-sm text-fg-muted">
         <div className="flex items-center gap-2">
           <FiCalendar size={16} className="flex-shrink-0" />
           <span>
@@ -98,9 +98,9 @@ const EventCard = ({ event }: { event: Event }) => {
           // 슬라이드를 끌어서 넘길 때 링크가 함께 끌려가지 않도록 합니다.
           draggable={false}
           variant="outline"
-          className="group mt-6 w-full border-border text-text-primary hover:bg-primary hover:text-bg-primary hover:border-primary"
+          className="group mt-6 w-full border-line text-fg hover:bg-action hover:text-action-fg hover:border-accent"
         >
-          <span className="text-primary transition-colors group-hover:text-bg-primary">
+          <span className="text-accent transition-colors group-hover:text-action-fg">
             {event.linkLabel}
           </span>
         </LinkButton>
@@ -185,7 +185,7 @@ export const EventsGrid = () => {
       <button
         onClick={() => goTo(-1)}
         className={cn(
-          'absolute left-0 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-bg-tertiary border border-border text-text-primary flex items-center justify-center transition-all hover:bg-primary hover:text-text-dark hover:border-primary',
+          'absolute left-0 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-surface-raised border border-line text-fg flex items-center justify-center transition-all hover:bg-action hover:text-action-fg hover:border-accent',
           isAtStart && 'hidden',
         )}
         aria-label="이전 이벤트"
@@ -196,7 +196,7 @@ export const EventsGrid = () => {
       <button
         onClick={() => goTo(1)}
         className={cn(
-          'absolute right-0 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-bg-tertiary border border-border text-text-primary flex items-center justify-center transition-all hover:bg-primary hover:text-text-dark hover:border-primary',
+          'absolute right-0 top-1/2 -translate-y-1/2 z-10 w-12 h-12 rounded-full bg-surface-raised border border-line text-fg flex items-center justify-center transition-all hover:bg-action hover:text-action-fg hover:border-accent',
           isAtEnd && 'hidden',
         )}
         aria-label="다음 이벤트"

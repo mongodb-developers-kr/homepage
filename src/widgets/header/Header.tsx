@@ -51,7 +51,7 @@ export const Header = () => {
   }
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-bg-header/80 backdrop-blur-md border-b border-border">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-surface/80 backdrop-blur-md border-b border-line">
       <div className="container mx-auto px-4 h-20 flex items-center justify-between">
         <button
           onClick={scrollToTop}
@@ -68,13 +68,13 @@ export const Header = () => {
           </span>
         </button>
 
-        <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-gray-400">
+        <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-fg-muted">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.id}
               href={`#${item.id}`}
               onClick={(e) => scrollToSection(item.id, e)}
-              className="hover:text-primary transition-colors"
+              className="hover:text-accent transition-colors"
             >
               {item.label}
             </a>
@@ -84,7 +84,7 @@ export const Header = () => {
         <button
           type="button"
           onClick={() => setIsMenuOpen((open) => !open)}
-          className="md:hidden w-10 h-10 -mr-2 flex items-center justify-center rounded-lg text-text-primary hover:bg-white/10 transition-colors"
+          className="md:hidden w-10 h-10 -mr-2 flex items-center justify-center rounded-lg text-fg hover:bg-fg/10 transition-colors"
           aria-label={isMenuOpen ? '메뉴 닫기' : '메뉴 열기'}
           aria-expanded={isMenuOpen}
           aria-controls="mobile-nav"
@@ -96,7 +96,7 @@ export const Header = () => {
       {isMenuOpen && (
         <nav
           id="mobile-nav"
-          className="md:hidden border-t border-border bg-bg-header/95 backdrop-blur-md"
+          className="md:hidden border-t border-line bg-surface/95 backdrop-blur-md"
         >
           <ul className="container mx-auto px-4 py-2">
             {NAV_ITEMS.map((item) => (
@@ -104,7 +104,7 @@ export const Header = () => {
                 <a
                   href={`#${item.id}`}
                   onClick={(e) => scrollToSection(item.id, e)}
-                  className="block py-3 text-base font-medium text-gray-300 hover:text-primary transition-colors"
+                  className="block py-3 text-base font-medium text-fg/90 hover:text-accent transition-colors"
                 >
                   {item.label}
                 </a>

@@ -1,40 +1,69 @@
+/**
+ * 색은 두 층으로 나눕니다.
+ *
+ * 1. mdb.*  — MUG 이벤트 덱(MongoDB User Groups Event Deck, 2026-09)의 팔레트. 값이 고정됩니다.
+ * 2. 의미 이름 (surface, fg, accent, line, action) — 섹션 테마에 따라 값이 바뀝니다.
+ *    실제 값은 src/app/styles/index.css 의 .theme-dark / .theme-light / .theme-spring 에 있습니다.
+ *
+ * 컴포넌트에서는 되도록 2번만 쓰세요. 그래야 같은 카드가 어두운 섹션과 밝은 섹션에서 모두 읽힙니다.
+ */
+const themed = (name) => `rgb(var(--${name}) / <alpha-value>)`
+
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ['./index.html', './src/**/*.{js,ts,tsx,jsx}'],
+  content: ['./index.html', './links/index.html', './src/**/*.{js,ts,tsx,jsx}'],
   theme: {
     extend: {
       colors: {
-        // Primary Colors
-        primary: {
-          DEFAULT: '#00ed64',
-          dark: '#00684a',
-          light: '#d2f3e0',
-          hover: '#00d65a',
+        mdb: {
+          slate: '#001E2B',
+          spring: '#00ED64',
+          forest: '#00684A',
+          evergreen: '#023430',
+          lime: '#B1FF05',
+          mist: '#FDFFF5',
+          mint: '#E3FCF7',
         },
-        // Background Colors
-        bg: {
-          primary: '#011621',
-          secondary: '#001e2b',
-          tertiary: '#061e2b',
-          header: '#021A26',
-          surface: '#ffffff',
+        /** 섹션 배경, 카드 배경 */
+        surface: {
+          DEFAULT: themed('surface'),
+          raised: themed('surface-raised'),
         },
-        // Text Colors
-        text: {
-          primary: '#ffffff',
-          secondary: 'rgba(255, 255, 255, 0.87)',
-          muted: '#6b7280',
-          dark: '#001e2b',
+        /** 글자: 본문 / 보조 / 캡션. 모두 해당 테마 배경에서 WCAG AA(4.5:1) 이상 */
+        fg: {
+          DEFAULT: themed('fg'),
+          muted: themed('fg-muted'),
+          subtle: themed('fg-subtle'),
         },
-        // Border Colors
-        border: {
-          DEFAULT: 'rgba(255, 255, 255, 0.05)',
-          hover: 'rgba(0, 237, 100, 0.3)',
+        /** 강조 글자·아이콘·링크 (어두운 배경: spring, 밝은 배경: forest) */
+        accent: themed('accent'),
+        /** 테두리·구분선 */
+        line: {
+          DEFAULT: themed('line'),
+          strong: themed('line-strong'),
         },
-        // Legacy support (deprecated, use new tokens)
-        background: '#0a0a0a',
-        secondary: '#001e2b',
-        muted: '#1c2d2f',
+        /** 주요 버튼 */
+        action: {
+          DEFAULT: themed('action'),
+          hover: themed('action-hover'),
+          fg: themed('action-fg'),
+        },
+      },
+      fontFamily: {
+        sans: [
+          '"Pretendard Variable"',
+          'Pretendard',
+          '-apple-system',
+          'BlinkMacSystemFont',
+          'system-ui',
+          '"Apple SD Gothic Neo"',
+          '"Noto Sans KR"',
+          'sans-serif',
+        ],
+        /** { } 코드 장식, 날짜·시간 */
+        mono: ['"Source Code Pro"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+        /** 영문 대문자 라벨·숫자 (덱의 Special Gothic). 한글이 섞이면 Pretendard 로 넘어갑니다. */
+        display: ['"Special Gothic Condensed One"', '"Pretendard Variable"', 'Pretendard', 'sans-serif'],
       },
     },
   },

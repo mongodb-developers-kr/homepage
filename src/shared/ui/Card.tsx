@@ -9,7 +9,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
       <div
         ref={ref}
         className={cn(
-          'bg-bg-tertiary border border-border rounded-xl p-6 transition-all hover:border-border-hover',
+          'bg-surface-raised border border-line rounded-xl p-6 transition-all hover:border-accent/30',
           className
         )}
         {...props}

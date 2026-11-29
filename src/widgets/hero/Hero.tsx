@@ -10,19 +10,19 @@ import { FiArrowRight, FiCalendar, FiMessageSquare } from 'react-icons/fi'
 import { PlatformLinks } from './ui/PlatformLinks'
 
 const badgeClassName =
-  'flex flex-col sm:flex-row items-center gap-x-3 gap-y-1 rounded-full border border-primary/40 bg-primary/5 px-5 py-3 text-sm text-gray-300'
+  'flex flex-col sm:flex-row items-center gap-x-3 gap-y-1 rounded-full border border-accent/40 bg-accent/5 px-5 py-3 text-sm text-fg/90'
 
 const NextEventBadge = ({ event }: { event: EventContent }) => {
   const content = (
     <>
-      <span className="flex items-center gap-2 text-primary font-semibold">
+      <span className="flex items-center gap-2 text-accent font-semibold">
         <FiCalendar size={16} />
         다음 밋업
       </span>
       <span>
         {formatEventDate(event.date)} · {event.location}
       </span>
-      <span className="text-text-primary font-medium">{event.title}</span>
+      <span className="text-fg font-medium">{event.title}</span>
     </>
   )
 
@@ -34,7 +34,7 @@ const NextEventBadge = ({ event }: { event: EventContent }) => {
       href={event.link}
       target="_blank"
       rel="noopener noreferrer"
-      className={`${badgeClassName} hover:border-primary transition-colors`}
+      className={`${badgeClassName} hover:border-accent transition-colors`}
     >
       {content}
     </a>
@@ -62,7 +62,7 @@ const SlackJoinButton = ({ primary }: { primary: boolean }) => (
 export const Hero = () => {
   return (
     <section id="about" className="relative isolate pt-40 pb-20 overflow-hidden">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-accent/5 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="container mx-auto px-4 text-center relative z-10">
         <h1 className="text-3xl md:text-5xl mb-6 tracking-tight leading-tight">
@@ -70,10 +70,10 @@ export const Hero = () => {
         </h1>
         {/* 줄바꿈은 고정하지 않고 화면 폭에 맡깁니다. break-keep 은 한국어 단어 중간에서 끊기지 않게 합니다. */}
         <div className="max-w-2xl mx-auto mb-10 space-y-3 break-keep text-balance">
-          <p className="text-lg md:text-xl text-gray-300 leading-relaxed">
+          <p className="text-lg md:text-xl text-fg/90 leading-relaxed">
             {site.description}
           </p>
-          <p className="text-sm md:text-base text-gray-400 leading-relaxed">
+          <p className="text-sm md:text-base text-fg-muted leading-relaxed">
             {site.activityNote}
           </p>
         </div>
@@ -106,7 +106,7 @@ export const Hero = () => {
           {nextEvent ? (
             <NextEventBadge event={nextEvent} />
           ) : (
-            <p className="flex items-center gap-2 rounded-full border border-border bg-white/5 px-5 py-3 text-sm text-gray-400">
+            <p className="flex items-center gap-2 rounded-full border border-line bg-fg/5 px-5 py-3 text-sm text-fg-muted">
               <FiCalendar size={16} />
               다음 밋업을 준비하고 있습니다. 일정이 확정되면 Slack에서 가장 먼저
               안내드립니다.

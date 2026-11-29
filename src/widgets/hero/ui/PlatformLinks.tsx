@@ -21,14 +21,14 @@ export const PlatformLinks = () => (
               href={platform.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex h-full items-center gap-3 rounded-xl border border-border bg-white/5 px-4 py-3 text-left transition-colors hover:border-primary/60 hover:bg-primary/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+              className="flex h-full items-center gap-3 rounded-xl border border-line bg-fg/5 px-4 py-3 text-left transition-colors hover:border-accent/60 hover:bg-accent/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
             >
-              <Icon size={20} aria-hidden className="flex-shrink-0 text-primary" />
+              <Icon size={20} aria-hidden className="flex-shrink-0 text-accent" />
               <span className="min-w-0">
-                <span className="block text-sm font-semibold text-text-primary">
+                <span className="block text-sm font-semibold text-fg">
                   {platform.label}
                 </span>
-                <span className="block text-xs text-gray-400 break-keep">
+                <span className="block text-xs text-fg-muted break-keep">
                   {platform.purpose}
                 </span>
               </span>

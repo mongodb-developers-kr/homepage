@@ -8,7 +8,7 @@ import { FiMapPin, FiUser } from 'react-icons/fi'
 export const GroupsGrid = () => {
   if (groups.length === 0) {
     return (
-      <p className="text-center py-8 text-gray-500">
+      <p className="text-center py-8 text-fg-subtle">
         준비 중인 모임이 곧 공개됩니다.
       </p>
     )
@@ -19,9 +19,9 @@ export const GroupsGrid = () => {
       {groups.map((group) => (
         <Card
           key={group.id}
-          className="flex flex-col bg-bg-secondary border-border text-text-primary transition-all duration-300 hover:border-primary hover:shadow-xl hover:shadow-primary/20 hover:-translate-y-1"
+          className="flex flex-col bg-surface-raised border-line text-fg transition-all duration-300 hover:border-accent hover:shadow-xl hover:shadow-accent/20 hover:-translate-y-1"
         >
-          <div className="w-10 h-10 bg-primary/10 text-primary rounded-lg flex items-center justify-center mb-6">
+          <div className="w-10 h-10 bg-accent/10 text-accent rounded-lg flex items-center justify-center mb-6">
             {group.type === 'regional' ? (
               <FiMapPin size={20} />
             ) : (
@@ -29,7 +29,7 @@ export const GroupsGrid = () => {
             )}
           </div>
           <h3 className="text-xl font-bold mb-2">{group.title}</h3>
-          <p className="text-gray-400 text-sm mb-6 leading-relaxed flex-1">
+          <p className="text-fg-muted text-sm mb-6 leading-relaxed flex-1">
             {group.description}
           </p>
           {group.link && (
@@ -38,8 +38,8 @@ export const GroupsGrid = () => {
               external
               variant="outline"
               className={cn(
-                'w-full border-border hover:bg-primary hover:text-bg-primary hover:border-primary',
-                group.status === 'active' ? 'text-primary' : 'text-gray-500',
+                'w-full border-line hover:bg-action hover:text-action-fg hover:border-accent',
+                group.status === 'active' ? 'text-accent' : 'text-fg-subtle',
               )}
             >
               {group.linkLabel ?? '모임 페이지 열기'}

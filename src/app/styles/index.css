@@ -2,29 +2,88 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #011621; /* Can be replaced with CSS variable later */
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-body {
-  margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
-}
-
+/*
+ * 섹션 테마. 섹션(또는 아무 요소)에 class="theme-light" 처럼 붙이면
+ * 그 안의 surface / fg / accent / line / action 색이 함께 바뀝니다.
+ * 값은 "R G B" 형식이라 Tailwind 의 투명도(bg-surface/80 등)를 그대로 쓸 수 있습니다.
+ * 대비는 각 테마의 surface 와 surface-raised 위에서 모두 4.5:1 이상으로 맞췄습니다.
+ */
 @layer base {
+  /* 기본: 덱의 slate 배경 */
+  :root,
+  .theme-dark {
+    --surface: 0 30 43; /* #001E2B slate */
+    --surface-raised: 17 39 51; /* #112733 */
+    --fg: 255 255 255;
+    --fg-muted: 158 162 161; /* #9EA2A1  6.7:1 */
+    --fg-subtle: 136 147 151; /* #889397  5.5:1 */
+    --accent: 0 237 100; /* #00ED64 spring */
+    --line: 28 45 56; /* #1C2D38 */
+    --line-strong: 61 79 88; /* #3D4F58 */
+    --action: 0 237 100;
+    --action-hover: 0 214 90; /* #00D65A */
+    --action-fg: 0 30 43;
+    color-scheme: dark;
+  }
+
+  /* 읽는 영역: 덱의 mist 배경 */
+  .theme-light {
+    --surface: 253 255 245; /* #FDFFF5 mist */
+    --surface-raised: 255 255 255;
+    --fg: 0 30 43; /* slate */
+    --fg-muted: 61 79 88; /* #3D4F58  8.5:1 */
+    --fg-subtle: 92 108 117; /* #5C6C75  5.4:1 */
+    --accent: 0 104 74; /* #00684A forest  6.8:1 */
+    --line: 232 237 235; /* #E8EDEB */
+    --line-strong: 193 199 198; /* #C1C7C6 */
+    --action: 0 237 100;
+    --action-hover: 0 214 90;
+    --action-fg: 0 30 43;
+    color-scheme: light;
+  }
+
+  /* 가장 강한 강조: 덱의 spring 전면 슬라이드 */
+  .theme-spring {
+    --surface: 0 237 100; /* #00ED64 spring */
+    --surface-raised: 113 246 186; /* #71F6BA */
+    --fg: 0 30 43;
+    --fg-muted: 2 52 48; /* #023430 evergreen  8.7:1 */
+    --fg-subtle: 2 52 48;
+    --accent: 0 30 43;
+    --line: 0 163 92; /* #00A35C */
+    --line-strong: 2 52 48;
+    --action: 0 30 43;
+    --action-hover: 17 39 51;
+    --action-fg: 0 237 100;
+    color-scheme: light;
+  }
+
+  .theme-dark,
+  .theme-light,
+  .theme-spring {
+    background-color: rgb(var(--surface));
+    color: rgb(var(--fg));
+  }
+
+  :root {
+    line-height: 1.5;
+    font-weight: 400;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
   body {
-    @apply bg-bg-primary text-text-primary;
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    /*
+     * 커스텀 색은 @apply 대신 변수로 직접 씁니다.
+     * dev 서버가 켜진 채 tailwind.config.js 가 바뀌면 @apply bg-surface 가 "없는 클래스" 오류로 멈추기 때문입니다.
+     */
+    background-color: rgb(var(--surface));
+    color: rgb(var(--fg));
+    @apply font-sans;
   }
 }

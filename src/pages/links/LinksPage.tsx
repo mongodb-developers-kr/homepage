@@ -108,7 +108,7 @@ export const LinksPage = () => {
             className="mx-auto mb-4 h-10 w-auto"
           />
           <h1 className="text-xl font-bold">{site.tagline}</h1>
-          <p className="mt-2 text-sm text-gray-400">MUG Seoul · {site.name}</p>
+          <p className="mt-2 text-sm text-fg-muted">MUG Seoul · {site.name}</p>
         </header>
 
         <ul className="space-y-3">
@@ -122,16 +122,16 @@ export const LinksPage = () => {
                 })}
                 className={cn(
                   'flex min-h-16 items-center gap-4 rounded-2xl border px-5 py-4 transition-colors',
-                  'focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60',
+                  'focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60',
                   link.highlight
-                    ? 'border-primary bg-primary text-text-dark hover:bg-primary-hover'
-                    : 'border-white/10 bg-bg-tertiary hover:border-primary/60',
+                    ? 'border-accent bg-action text-action-fg hover:bg-action-hover'
+                    : 'border-line bg-surface-raised hover:border-accent/60',
                 )}
               >
                 <span
                   className={cn(
                     'flex-shrink-0',
-                    link.highlight ? 'text-text-dark' : 'text-primary',
+                    link.highlight ? 'text-action-fg' : 'text-accent',
                   )}
                   aria-hidden
                 >
@@ -142,7 +142,7 @@ export const LinksPage = () => {
                   <span
                     className={cn(
                       'line-clamp-2 text-sm',
-                      link.highlight ? 'text-text-dark/80' : 'text-gray-400',
+                      link.highlight ? 'text-action-fg/80' : 'text-fg-muted',
                     )}
                   >
                     {link.description}
@@ -154,7 +154,7 @@ export const LinksPage = () => {
                     aria-hidden
                     className={cn(
                       'flex-shrink-0',
-                      link.highlight ? 'text-text-dark/70' : 'text-gray-500',
+                      link.highlight ? 'text-action-fg/70' : 'text-fg-subtle',
                     )}
                   />
                 )}
@@ -163,13 +163,13 @@ export const LinksPage = () => {
           ))}
         </ul>
 
-        <p className="mt-10 text-center text-xs text-gray-500">
+        <p className="mt-10 text-center text-xs text-fg-subtle">
           커뮤니티가 자발적으로 운영하는 모임이며{' '}
           <a
             href={site.links.codeOfConduct}
             target="_blank"
             rel="noopener noreferrer"
-            className="underline hover:text-primary"
+            className="underline hover:text-accent"
           >
             Code of Conduct
           </a>

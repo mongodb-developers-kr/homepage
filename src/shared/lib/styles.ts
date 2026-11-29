@@ -7,51 +7,51 @@
 
 export const sectionStyles = {
   /** 어두운 배경 섹션 */
-  dark: 'relative isolate py-24 bg-bg-primary',
+  dark: 'relative isolate py-24 bg-surface',
   
   /** 밝은 배경 섹션 (이전 섹션과의 경계 겹침 방지) */
-  light: 'relative isolate py-24 bg-bg-surface -mt-px',
+  light: 'theme-light relative isolate py-24 -mt-px',
   
   /** 반투명 배경 섹션 */
-  transparent: 'relative isolate py-20 bg-bg-primary/50',
+  transparent: 'relative isolate py-20 bg-surface',
   
   /** 헤더용 섹션 */
-  header: 'fixed top-0 left-0 right-0 z-50 bg-bg-header/80 backdrop-blur-md border-b border-border',
+  header: 'fixed top-0 left-0 right-0 z-50 bg-surface/80 backdrop-blur-md border-b border-line',
 } as const
 
 export const linkStyles = {
   /** 기본 링크 스타일 */
-  default: 'hover:text-primary transition-colors',
+  default: 'hover:text-accent transition-colors',
   
   /** 밑줄이 있는 링크 스타일 */
-  underline: 'hover:text-primary transition-colors underline',
+  underline: 'hover:text-accent transition-colors underline',
   
   /** 소셜 미디어 아이콘 링크 스타일 */
-  social: 'w-10 h-10 bg-white/5 rounded-full flex items-center justify-center text-text-muted hover:bg-primary/20 hover:text-primary transition-all',
+  social: 'w-10 h-10 bg-fg/5 rounded-full flex items-center justify-center text-fg-subtle hover:bg-accent/20 hover:text-accent transition-all',
 } as const
 
 export const cardStyles = {
-  /** 기본 다크 카드 */
-  dark: 'bg-bg-tertiary border border-border rounded-xl p-6 transition-all hover:border-border-hover',
+  /** 기본 카드 (섹션 테마를 따름) */
+  dark: 'bg-surface-raised border border-line rounded-xl p-6 transition-all hover:border-accent/30',
   
-  /** 라이트 카드 (흰색 배경 위에서 사용) */
-  light: 'bg-bg-secondary border-none',
+  /** 테두리 없는 카드 */
+  light: 'bg-surface-raised border-none',
   
   /** 파트너 로고 카드 */
-  partner: 'h-16 flex items-center justify-center bg-bg-tertiary text-text-primary rounded-lg font-medium text-sm px-4',
+  partner: 'h-16 flex items-center justify-center bg-surface-raised text-fg rounded-lg font-medium text-sm px-4',
 } as const
 
 export const buttonStyles = {
   /** 이벤트 카드 내부 버튼 */
-  eventCard: 'w-full border-border text-text-primary hover:bg-primary hover:text-text-dark hover:border-primary',
+  eventCard: 'w-full border-line text-fg hover:bg-action hover:text-action-fg hover:border-accent',
 } as const
 
 export const badgeStyles = {
   /** 다가오는 이벤트 배지 */
-  upcoming: 'bg-primary/10 text-primary border border-primary',
+  upcoming: 'bg-accent/10 text-accent border border-accent',
   
   /** 지난 이벤트 배지 */
-  past: 'bg-white/10 text-text-muted border border-border',
+  past: 'bg-fg/10 text-fg-subtle border border-line',
 } as const
 
 /**

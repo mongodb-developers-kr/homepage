@@ -4,13 +4,13 @@ import { linkStyles } from '@shared/lib/styles'
 
 export const Footer = () => {
   return (
-    <footer className="relative isolate bg-bg-primary py-20 border-t border-border">
+    <footer className="relative isolate bg-surface py-20 border-t border-line">
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
           <div className="col-span-1 md:col-span-3 space-y-12">
             <div>
               <h4 className="font-bold mb-6">Disclaimer</h4>
-              <p className="text-sm text-gray-400 leading-relaxed">
+              <p className="text-sm text-fg-muted leading-relaxed">
                 MongoDB 한국 사용자 모임은 커뮤니티가 자발적으로 운영하는 독립적인
                 모임입니다. 모든 활동은 커뮤니티 주도로 진행되며 MongoDB 본사를
                 대표하지 않습니다. <br />본 커뮤니티는 기술 교육과 지식 공유를
@@ -28,7 +28,7 @@ export const Footer = () => {
             </div>
             <div>
               <h4 className="font-bold mb-6">Resources</h4>
-              <ul className="flex flex-wrap gap-x-8 gap-y-4 text-sm text-gray-400">
+              <ul className="flex flex-wrap gap-x-8 gap-y-4 text-sm text-fg-muted">
                 {site.resources.map((resource) => (
                   <li key={resource.href}>
                     <a
@@ -47,7 +47,7 @@ export const Footer = () => {
 
           <div>
             <h4 className="font-bold mb-6">Connect</h4>
-            <ul className="mb-6 space-y-3 text-sm text-gray-400">
+            <ul className="mb-6 space-y-3 text-sm text-fg-muted">
               {platformList.map((platform) => {
                 const Icon = platformIcons[platform.id]
                 return (
@@ -58,7 +58,7 @@ export const Footer = () => {
                       rel="noopener noreferrer"
                       className={`inline-flex items-center gap-3 ${linkStyles.default}`}
                     >
-                      <Icon size={18} aria-hidden className="text-primary" />
+                      <Icon size={18} aria-hidden className="text-accent" />
                       {platform.label}
                     </a>
                   </li>
@@ -70,7 +70,7 @@ export const Footer = () => {
                 href={site.platforms.github.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block text-gray-400 hover:text-primary transition-colors"
+                className="block text-fg-muted hover:text-accent transition-colors"
               >
                 이 사이트에 기여하기 →
               </a>
@@ -79,7 +79,7 @@ export const Footer = () => {
                 href={site.links.meetupPastEvents}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block text-gray-500 hover:text-primary transition-colors"
+                className="block text-fg-subtle hover:text-accent transition-colors"
               >
                 이전 행사 기록 (Meetup) →
               </a>
@@ -87,7 +87,7 @@ export const Footer = () => {
           </div>
         </div>
 
-        <div className="pt-8 border-t border-white/5 text-center text-sm text-gray-500">
+        <div className="pt-8 border-t border-line text-center text-sm text-fg-subtle">
           © {new Date().getFullYear()} {site.name}. All rights reserved.
         </div>
       </div>

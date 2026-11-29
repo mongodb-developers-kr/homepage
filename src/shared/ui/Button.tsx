@@ -14,10 +14,10 @@ interface ButtonStyleProps {
 }
 
 const variants: Record<ButtonVariant, string> = {
-  primary: 'bg-primary text-text-dark hover:bg-primary-hover',
-  secondary: 'bg-primary-dark text-text-primary hover:bg-primary-dark/90',
-  outline: 'border border-primary text-primary hover:bg-primary/10',
-  ghost: 'text-text-primary hover:bg-white/10',
+  primary: 'bg-action text-action-fg hover:bg-action-hover',
+  secondary: 'bg-mdb-forest text-fg hover:bg-mdb-forest/90',
+  outline: 'border border-accent text-accent hover:bg-accent/10',
+  ghost: 'text-fg hover:bg-fg/10',
 }
 
 const sizes: Record<ButtonSize, string> = {
@@ -32,7 +32,7 @@ const buttonClassName = ({
   size = 'md',
 }: ButtonStyleProps = {}) =>
   cn(
-    'inline-flex items-center justify-center rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:opacity-50 disabled:pointer-events-none',
+    'inline-flex items-center justify-center rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 disabled:opacity-50 disabled:pointer-events-none',
     variants[variant],
     sizes[size],
   )
