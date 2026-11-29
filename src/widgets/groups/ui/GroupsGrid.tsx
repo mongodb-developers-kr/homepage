@@ -1,32 +1,11 @@
-import type { Group } from '@entities/group'
-import { groupsApi } from '@entities/group/api/groupApi'
-import { groups as staticGroups } from '@shared/content'
+import { groups } from '@shared/content'
 import { cn } from '@shared/lib/utils'
 import { Button } from '@shared/ui/Button'
 import { Card } from '@shared/ui/Card'
-import { useEffect, useState } from 'react'
 import { FiMapPin, FiUser } from 'react-icons/fi'
 
+/** 모임 목록의 원본은 content/groups.json 입니다. */
 export const GroupsGrid = () => {
-  const [groups, setGroups] = useState<Group[]>(staticGroups)
-
-  useEffect(() => {
-    let cancelled = false
-
-    groupsApi
-      .getAll()
-      .then((fresh) => {
-        if (!cancelled && fresh.length > 0) setGroups(fresh)
-      })
-      .catch(() => {
-        // API 가 없거나 실패해도 content/groups.json 으로 이미 그려져 있습니다.
-      })
-
-    return () => {
-      cancelled = true
-    }
-  }, [])
-
   if (groups.length === 0) {
     return (
       <p className="text-center py-8 text-gray-500">

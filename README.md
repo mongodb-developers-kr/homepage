@@ -106,13 +106,15 @@ scripts/
 src/
 ├── app/              # 앱 설정 및 전역 스타일
 ├── pages/landing/    # 랜딩 페이지
+├── pages/links/      # QR 용 링크 모음 페이지 (/links/)
 ├── widgets/          # 독립적인 UI 블록 (header, hero, stats, groups, events, qna, partners, footer)
 ├── entities/         # 도메인 모델과 표시용 라벨
 ├── shared/
 │   ├── content/      # content/ 로더와 스키마 정의
 │   ├── ui/           # 공통 UI 컴포넌트 (Button, Card)
-│   └── lib/          # 유틸리티, 스타일 토큰, API 클라이언트
-└── main.tsx
+│   └── lib/          # 유틸리티, 스타일 토큰
+├── main.tsx          # 메인 페이지 진입점
+└── links.tsx         # /links/ 진입점 (links/index.html)
 ```
 
 ## 시작하기
@@ -125,22 +127,8 @@ pnpm lint
 pnpm check    # lint 후 build
 ```
 
-`homepage-api` 없이도 동작합니다. 모임 목록은 `content/groups.json` 으로 먼저 그려지고,
-API 응답이 성공했을 때만 최신 데이터로 교체됩니다.
-
-### 환경 변수
-
-```bash
-cp .env.example .env
-```
-
-`.env.example` 의 `VITE_CACHE_API=https://api.mongodb-developers-kr.org/content` 는
-`homepage-api` 통합 진입점 전환 후 사용할 canonical target base입니다. 클라이언트가
-여기에 `/groups`를 붙여 `https://api.mongodb-developers-kr.org/content/groups`를
-호출합니다. 따라서 이 예시는 새 API route가 이미 배포되었다는 의미가 아닙니다.
-
-현재 legacy 환경을 확인할 때는 기존 origin 을
-`https://api.mugkrapi.work` 로 표기합니다. `api.mugkrapi.works` 는 사용하지 않습니다.
+환경 변수나 백엔드 없이 동작합니다. 모든 화면 데이터(모임 목록 포함)의 원본은
+`content/*.json` 이며, 백엔드 API 를 호출하지 않습니다.
 
 콘텐츠 검증은 Vite 빌드 플러그인으로 실행되므로 독립 실행기가 아닙니다.
 `pnpm content:validate`, `pnpm docs:regenerate`, `pnpm build` 는 모두 같은 검증 및
