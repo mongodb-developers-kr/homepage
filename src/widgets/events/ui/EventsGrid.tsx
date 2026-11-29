@@ -7,7 +7,7 @@ import {
 import { events, getEventStatus } from '@shared/content'
 import { badgeStyles } from '@shared/lib/styles'
 import { cn } from '@shared/lib/utils'
-import { Button } from '@shared/ui/Button'
+import { LinkButton } from '@shared/ui/Button'
 import { Card } from '@shared/ui/Card'
 import { useEffect, useRef, useState } from 'react'
 import {
@@ -92,17 +92,18 @@ const EventCard = ({ event }: { event: Event }) => {
       </div>
 
       {event.link && (
-        <Button
+        <LinkButton
+          href={event.link}
+          external
+          // 슬라이드를 끌어서 넘길 때 링크가 함께 끌려가지 않도록 합니다.
+          draggable={false}
           variant="outline"
           className="group mt-6 w-full border-border text-text-primary hover:bg-primary hover:text-bg-primary hover:border-primary"
-          onClick={() => {
-            window.open(event.link, '_blank', 'noopener,noreferrer')
-          }}
         >
           <span className="text-primary transition-colors group-hover:text-bg-primary">
             {event.linkLabel}
           </span>
-        </Button>
+        </LinkButton>
       )}
     </Card>
   )

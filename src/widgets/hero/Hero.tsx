@@ -4,7 +4,7 @@ import {
   nextEvent,
   site,
 } from '@shared/content'
-import { Button } from '@shared/ui/Button'
+import { LinkButton } from '@shared/ui/Button'
 import { FiArrowRight, FiCalendar, FiMessageSquare } from 'react-icons/fi'
 
 const badgeClassName =
@@ -39,10 +39,6 @@ const NextEventBadge = ({ event }: { event: EventContent }) => {
   )
 }
 
-const openExternal = (url: string) => {
-  window.open(url, '_blank', 'noopener,noreferrer')
-}
-
 export const Hero = () => {
   return (
     <section id="about" className="relative isolate pt-40 pb-20 overflow-hidden">
@@ -61,21 +57,23 @@ export const Hero = () => {
         </div>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Button
+          <LinkButton
+            href={site.links.slackJoin}
+            external
             className="gap-2 font-bold"
-            onClick={() => openExternal(site.links.slackJoin)}
           >
             <FiMessageSquare size={20} />
             Slack 워크스페이스 가입하기
-          </Button>
-          <Button
+          </LinkButton>
+          <LinkButton
+            href={site.links.meetupPastEvents}
+            external
             variant="ghost"
             className="gap-2"
-            onClick={() => openExternal(site.links.meetupPastEvents)}
           >
             지난 밋업 둘러보기
             <FiArrowRight size={18} />
-          </Button>
+          </LinkButton>
         </div>
 
         <div className="mt-12 flex justify-center">

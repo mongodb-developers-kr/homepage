@@ -1,5 +1,5 @@
 import { site } from '@shared/content'
-import { Button } from '@shared/ui/Button'
+import { LinkButton } from '@shared/ui/Button'
 import { FiPlus } from 'react-icons/fi'
 import { EventsGrid } from './ui/EventsGrid'
 
@@ -18,20 +18,15 @@ export const Events = () => {
             를 사용하며 경험한 모든 것을 환영합니다.
           </p>
 
-          <Button
+          <LinkButton
+            href={site.links.speakerForm}
+            external
             variant="outline"
             className="w-fit bg-secondary text-text-primary hover:bg-primary hover:text-text-dark hover:border-primary"
-            onClick={() => {
-              window.open(
-                site.links.speakerForm,
-                '_blank',
-                'noopener,noreferrer',
-              )
-            }}
           >
             <FiPlus size={20} />
             발표 제안하기
-          </Button>
+          </LinkButton>
         </div>
         <EventsGrid />
       </div>

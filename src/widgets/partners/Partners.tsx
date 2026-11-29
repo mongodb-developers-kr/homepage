@@ -1,5 +1,5 @@
 import { site } from '@shared/content'
-import { Button } from '@shared/ui/Button'
+import { LinkButton } from '@shared/ui/Button'
 import { PartnersGrid } from './ui/PartnersGrid'
 
 export const Partners = () => {
@@ -26,19 +26,14 @@ export const Partners = () => {
         </div>
 
         <div className="mb-12">
-          <Button
+          <LinkButton
+            href={site.links.partnershipForm}
+            external
             variant="outline"
             className="w-fit bg-secondary text-text-primary hover:bg-primary hover:text-text-dark hover:border-primary"
-            onClick={() => {
-              window.open(
-                site.links.partnershipForm,
-                '_blank',
-                'noopener,noreferrer',
-              )
-            }}
           >
             협업·후원 제안하기
-          </Button>
+          </LinkButton>
         </div>
         <PartnersGrid />
       </div>

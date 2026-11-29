@@ -1,6 +1,6 @@
 import { groups } from '@shared/content'
 import { cn } from '@shared/lib/utils'
-import { Button } from '@shared/ui/Button'
+import { LinkButton } from '@shared/ui/Button'
 import { Card } from '@shared/ui/Card'
 import { FiMapPin, FiUser } from 'react-icons/fi'
 
@@ -33,18 +33,17 @@ export const GroupsGrid = () => {
             {group.description}
           </p>
           {group.link && (
-            <Button
+            <LinkButton
+              href={group.link}
+              external
               variant="outline"
               className={cn(
                 'w-full border-border hover:bg-primary hover:text-bg-primary hover:border-primary',
                 group.status === 'active' ? 'text-primary' : 'text-gray-500',
               )}
-              onClick={() => {
-                window.open(group.link, '_blank', 'noopener,noreferrer')
-              }}
             >
               {group.linkLabel ?? '모임 페이지 열기'}
-            </Button>
+            </LinkButton>
           )}
         </Card>
       ))}

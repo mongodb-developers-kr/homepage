@@ -1,10 +1,6 @@
 import { site } from '@shared/content'
-import { Button } from '@shared/ui/Button'
+import { LinkButton } from '@shared/ui/Button'
 import { QnAList } from './ui/QnAList'
-
-const openExternal = (url: string) => {
-  window.open(url, '_blank', 'noopener,noreferrer')
-}
 
 export const QnA = () => {
   return (
@@ -29,20 +25,22 @@ export const QnA = () => {
             언제든지 편하게 알려주세요.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button
+            <LinkButton
+              href={site.links.questionForm}
+              external
               variant="outline"
               className="w-fit bg-secondary text-text-primary hover:bg-primary hover:text-text-dark hover:border-primary"
-              onClick={() => openExternal(site.links.questionForm)}
             >
               질문 폼 작성하기
-            </Button>
-            <Button
+            </LinkButton>
+            <LinkButton
+              href={site.links.slackQuestions}
+              external
               variant="ghost"
               className="w-fit"
-              onClick={() => openExternal(site.links.slackQuestions)}
             >
               Slack #질문 채널에서 바로 묻기
-            </Button>
+            </LinkButton>
           </div>
         </div>
       </div>
