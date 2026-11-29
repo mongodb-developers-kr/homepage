@@ -2,7 +2,8 @@ import { asset } from '@shared/content'
 
 /**
  * 히어로 배경: 서울 야경 + MUG 덱의 사선 띠 (MongoDB 커뮤니티 팀 제공, MUG 활동용).
- * 원본은 public/assets/backgrounds/image.png 이고, 아래 파일들은 그것을 줄이고 자른 것입니다.
+ * 원본은 design/backgrounds/hero-source.png (빌드에 포함되지 않음) 이고,
+ * public/assets/backgrounds/hero-* 는 그것을 AVIF/WebP 로 줄이고 자른 것입니다.
  * 이미지 왼쪽의 어두운 영역이 페이지 배경(#001E2B)과 같은 색이라 그라데이션으로 이어 붙입니다.
  *
  * - 데스크톱(1024px~): 섹션 오른쪽 72% 에 깔고, 글자는 왼쪽 어두운 영역에 둡니다.
