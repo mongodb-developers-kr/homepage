@@ -1,5 +1,6 @@
 import type { Stat } from '@entities/stat'
 import { events, site } from '@shared/content'
+import { Braces, Punct } from '@shared/ui/Braces'
 import { FiCalendar, FiInfo, FiUsers } from 'react-icons/fi'
 
 const stats: Stat[] = [
@@ -29,9 +30,10 @@ export const StatsGrid = () => {
               {stat.icon}
             </div>
             <p className="text-xl font-bold mb-1">
-              {'{ '}
-              {stat.label}: {stat.value}
-              {' }'}
+              <Braces>
+                {stat.label}
+                <Punct>:</Punct> {stat.value}
+              </Braces>
             </p>
             <p className="flex items-center gap-2 text-xs text-fg-muted">
               <FiInfo size={16} />

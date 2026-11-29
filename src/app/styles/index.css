@@ -85,5 +85,8 @@
     background-color: rgb(var(--surface));
     color: rgb(var(--fg));
     @apply font-sans;
+    /* 한국어 단어 중간에서 줄이 바뀌지 않게 하고, 긴 URL 같은 한 덩어리만 필요할 때 끊습니다. */
+    word-break: keep-all;
+    overflow-wrap: break-word;
   }
 }

@@ -5,8 +5,10 @@ import {
   nextEvent,
   site,
 } from '@shared/content'
+import { Braces, Punct } from '@shared/ui/Braces'
 import { LinkButton } from '@shared/ui/Button'
 import { FiArrowRight, FiCalendar, FiMessageSquare } from 'react-icons/fi'
+import { HeroBands } from './ui/HeroBands'
 import { PlatformLinks } from './ui/PlatformLinks'
 
 const badgeClassName =
@@ -62,11 +64,17 @@ const SlackJoinButton = ({ primary }: { primary: boolean }) => (
 export const Hero = () => {
   return (
     <section id="about" className="relative isolate pt-40 pb-20 overflow-hidden">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-accent/5 rounded-full blur-[120px] pointer-events-none" />
+      <HeroBands />
 
       <div className="container mx-auto px-4 text-center relative z-10">
-        <h1 className="text-3xl md:text-5xl mb-6 tracking-tight leading-tight">
-          {'{ '}MongoDB : "한국 개발자 모임" {'}'}
+        <h1 className="mb-6 text-3xl font-bold leading-tight tracking-tight break-keep md:text-5xl">
+          <Braces>
+            MongoDB<Punct>:</Punct>{' '}
+            {/* 문자열 값은 한 줄로 묶어, 좁은 화면에서는 콜론 뒤에서 줄이 바뀌게 합니다. */}
+            <span className="whitespace-nowrap">
+              <Punct>"</Punct>한국 개발자 모임<Punct>"</Punct>
+            </span>
+          </Braces>
         </h1>
         {/* 줄바꿈은 고정하지 않고 화면 폭에 맡깁니다. break-keep 은 한국어 단어 중간에서 끊기지 않게 합니다. */}
         <div className="max-w-2xl mx-auto mb-10 space-y-3 break-keep text-balance">

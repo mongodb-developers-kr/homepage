@@ -1,5 +1,6 @@
 import { site } from '@shared/content'
 import { LinkButton } from '@shared/ui/Button'
+import { SectionHeader } from '@shared/ui/SectionHeader'
 import { QnAList } from './ui/QnAList'
 
 export const QnA = () => {
@@ -7,7 +8,7 @@ export const QnA = () => {
     <section id="qna" className="relative isolate py-24 bg-surface -mt-px">
       <div className="container mx-auto px-4">
         <div className="mb-16 text-center">
-          <h2 className="text-4xl font-bold mb-4">자주 묻는 질문</h2>
+          <SectionHeader index={2} label="FAQ" title="자주 묻는 질문" align="center" />
           <p className="text-fg-muted text-lg max-w-2xl mx-auto">
             MongoDB Developers KR에 관심을 가지신 분들이 <br />
             자주 궁금해하시는 질문들을 정리해봤습니다.

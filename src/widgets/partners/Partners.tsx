@@ -1,5 +1,6 @@
 import { site } from '@shared/content'
 import { LinkButton } from '@shared/ui/Button'
+import { SectionHeader } from '@shared/ui/SectionHeader'
 import { PartnersGrid } from './ui/PartnersGrid'
 
 export const Partners = () => {
@@ -9,9 +10,12 @@ export const Partners = () => {
       className="theme-light relative isolate py-24 -mt-px text-center"
     >
       <div className="container mx-auto px-4">
-        <h2 className="text-3xl font-bold mb-4">
-          밋업 콜라보 및 후원 파트너
-        </h2>
+        <SectionHeader
+          index={3}
+          label="Partners"
+          title="밋업 콜라보 및 후원 파트너"
+          align="center"
+        />
         <div className="mb-12">
           <p className="text-xl">
             MongoDB Developers KR의 밋업과 기술 세션은 다양한 파트너와의 협업으로

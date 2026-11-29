@@ -1,5 +1,6 @@
 import { site } from '@shared/content'
 import { LinkButton } from '@shared/ui/Button'
+import { SectionHeader } from '@shared/ui/SectionHeader'
 import { FiPlus } from 'react-icons/fi'
 import { EventsGrid } from './ui/EventsGrid'
 
@@ -8,7 +9,7 @@ export const Events = () => {
     <section id="events" className="relative isolate py-24 bg-surface -mt-px">
       <div className="container mx-auto px-4">
         <div className="mb-16">
-          <h2 className="text-4xl font-bold mb-4">이벤트</h2>
+          <SectionHeader index={1} label="Events" title="이벤트" />
           <p className="text-fg-muted mb-6">
             MongoDB Developers KR에서 진행한 공식 밋업과 기술 세션을 모았습니다.
           </p>
