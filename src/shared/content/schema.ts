@@ -98,24 +98,43 @@ export const partnerSchema = z.object({
 
 export const partnersSchema = z.array(partnerSchema).superRefine(uniqueIds)
 
+/**
+ * 커뮤니티가 쓰는 외부 플랫폼. 히어로·푸터·/links/ 가 모두 이 정보를 씁니다.
+ * 아이콘은 src/entities/platform 에서 id 로 연결합니다.
+ */
+const platformSchema = z.object({
+  /** 칩·목록에 보이는 이름 */
+  label: z.string().min(1),
+  /** 무엇을 하는 곳인지 짧게 (히어로 칩에 그대로 노출됩니다) */
+  purpose: z.string().min(1),
+  url: z.url(),
+})
+
 export const siteSchema = z.object({
   name: z.string().min(1),
   tagline: z.string().min(1),
   description: z.string().min(1),
+  /** 히어로 소개 문구 아래에 붙는 한 줄. 지금 어떤 모임이 활동 중인지 적습니다. */
+  activityNote: z.string().min(1),
   url: z.url(),
   memberCount: z.number().int().nonnegative(),
   memberCountNote: z.string().min(1),
+  /** 적힌 순서대로 화면에 표시됩니다. */
+  platforms: z.object({
+    slack: platformSchema,
+    luma: platformSchema,
+    linkedin: platformSchema,
+    archive: platformSchema,
+    github: platformSchema,
+  }),
   links: z.object({
-    slackJoin: z.url(),
     slackGeneral: z.url(),
     slackQuestions: z.url(),
-    linkedinGroup: z.url(),
-    lumaGroup: z.url(),
-    github: z.url(),
     speakerForm: z.url(),
     questionForm: z.url(),
     partnershipForm: z.url(),
     codeOfConduct: z.url(),
+    /** Luma 로 옮기기 전(2026-10 MeetUp #6 까지)의 행사 기록 */
     meetupPastEvents: z.url(),
   }),
   resources: z
@@ -128,6 +147,8 @@ export type GroupContent = z.infer<typeof groupSchema>
 export type QnAContent = z.infer<typeof qnaSchema>
 export type PartnerContent = z.infer<typeof partnerSchema>
 export type SiteContent = z.infer<typeof siteSchema>
+export type PlatformId = keyof SiteContent['platforms']
+export type PlatformContent = SiteContent['platforms'][PlatformId]
 
 export const contentSchemas = {
   'events.json': eventsSchema,

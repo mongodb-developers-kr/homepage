@@ -4,7 +4,8 @@ import mainLogo from './styles/main-logo.png'
 
 const NAV_ITEMS = [
   { id: 'about', label: 'About' },
-  { id: 'groups', label: 'Groups' },
+  // 모임 섹션을 가려둔 동안 함께 뺍니다. (LandingPage 참고)
+  // { id: 'groups', label: 'Groups' },
   { id: 'events', label: 'Events' },
   { id: 'qna', label: 'Q & A' },
   { id: 'partners', label: 'Partners' },

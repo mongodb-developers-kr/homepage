@@ -2,16 +2,40 @@
   "name": "MongoDB Developers KR",
   "tagline": "MongoDB 한국 개발자 모임",
   "description": "MongoDB를 사용하며 고민했던 경험, 배운 것, 시행착오를 개발자들끼리 편하게 나누는 커뮤니티입니다.",
+  "activityNote": "지금은 서울 지역 모임 MUG Seoul을 중심으로 정기 밋업을 열고 있으며, 다른 지역의 모임도 언제든 환영합니다.",
   "url": "https://mongodb-developers-kr.org/",
   "memberCount": 480,
   "memberCountNote": "Slack & MeetUp & Luma 기준",
+  "platforms": {
+    "slack": {
+      "label": "Slack",
+      "purpose": "질문·행사 공지·자료 공유",
+      "url": "https://mdb.link/mongodevkr"
+    },
+    "luma": {
+      "label": "Luma",
+      "purpose": "밋업 일정 구독·신청",
+      "url": "https://luma.com/mug-seoul"
+    },
+    "linkedin": {
+      "label": "LinkedIn",
+      "purpose": "MUG Seoul 소식과 후기",
+      "url": "https://www.linkedin.com/groups/29880011/"
+    },
+    "archive": {
+      "label": "자료 아카이브",
+      "purpose": "지난 밋업 발표 자료",
+      "url": "https://drive.google.com/drive/folders/19ZWE6RbNxagWdDVsLmfqp5O_8DZTKYBL"
+    },
+    "github": {
+      "label": "GitHub",
+      "purpose": "이 사이트에 기여하기",
+      "url": "https://github.com/mongodb-developers-kr/homepage"
+    }
+  },
   "links": {
-    "slackJoin": "https://mdb.link/mongodevkr",
     "slackGeneral": "https://mongodevkr.slack.com/archives/C09J83YK45P",
     "slackQuestions": "https://mongodevkr.slack.com/archives/C09HUNQ5P0S",
-    "linkedinGroup": "https://www.linkedin.com/groups/29880011/",
-    "lumaGroup": "https://luma.com/mug-seoul",
-    "github": "https://github.com/mongodb-developers-kr/homepage",
     "speakerForm": "https://docs.google.com/forms/d/e/1FAIpQLSdLIyRzgC8heWOZZk8fEOsHkBVi6ys5CPLxedrcuStbs10igQ/viewform",
     "questionForm": "https://docs.google.com/forms/d/e/1FAIpQLScqHhLlPpEIwumvRaIGapwnVNjCohjngWKKxkzJnTjProxYSg/viewform",
     "partnershipForm": "https://docs.google.com/forms/d/e/1FAIpQLScLVinaWgowylJpWEgIeOYkrk2BQlETPzNdu7x1iyrHoUqL2w/viewform",

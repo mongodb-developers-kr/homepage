@@ -1,7 +1,6 @@
-import { site } from '@shared/content'
+import { platformIcons } from '@entities/platform'
+import { platformList, site } from '@shared/content'
 import { linkStyles } from '@shared/lib/styles'
-import { FaGithub, FaLinkedin, FaSlack } from 'react-icons/fa'
-import { FiCalendar } from 'react-icons/fi'
 
 export const Footer = () => {
   return (
@@ -48,52 +47,43 @@ export const Footer = () => {
 
           <div>
             <h4 className="font-bold mb-6">Connect</h4>
-            <div className="flex gap-4 mb-6">
+            <ul className="mb-6 space-y-3 text-sm text-gray-400">
+              {platformList.map((platform) => {
+                const Icon = platformIcons[platform.id]
+                return (
+                  <li key={platform.id}>
+                    <a
+                      href={platform.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`inline-flex items-center gap-3 ${linkStyles.default}`}
+                    >
+                      <Icon size={18} aria-hidden className="text-primary" />
+                      {platform.label}
+                    </a>
+                  </li>
+                )
+              })}
+            </ul>
+            <div className="space-y-2 text-sm">
               <a
-                href={site.links.github}
+                href={site.platforms.github.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="GitHub 저장소"
-                className={linkStyles.social}
+                className="block text-gray-400 hover:text-primary transition-colors"
               >
-                <FaGithub size={20} />
+                이 사이트에 기여하기 →
               </a>
+              {/* Luma 로 옮기기 전(MeetUp #6 까지)의 행사 기록 */}
               <a
-                href={site.links.slackGeneral}
+                href={site.links.meetupPastEvents}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Slack 워크스페이스"
-                className={linkStyles.social}
+                className="block text-gray-500 hover:text-primary transition-colors"
               >
-                <FaSlack size={20} />
-              </a>
-              <a
-                href={site.links.linkedinGroup}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn 그룹"
-                className={linkStyles.social}
-              >
-                <FaLinkedin size={20} />
-              </a>
-              <a
-                href={site.links.lumaGroup}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Luma 행사 캘린더"
-                className={linkStyles.social}
-              >
-                <FiCalendar size={20} />
+                이전 행사 기록 (Meetup) →
               </a>
             </div>
-            <a
-              href={site.links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm text-gray-400 hover:text-primary transition-colors"
-            >
-              이 사이트에 기여하기 →
-            </a>
           </div>
         </div>
 

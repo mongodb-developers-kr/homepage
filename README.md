@@ -11,11 +11,15 @@ MongoDB 한국 개발자 모임의 공식 홈페이지입니다.
 
 | 파일                    | 담는 내용                                    |
 | ----------------------- | -------------------------------------------- |
-| `content/site.json`     | 커뮤니티 이름, 멤버 수, 모든 외부 링크(Slack·폼·GitHub) |
+| `content/site.json`     | 커뮤니티 이름, 소개 문구, 멤버 수, 커뮤니티 플랫폼(`platforms`), 그 밖의 외부 링크(`links`) |
 | `content/events.json`   | 밋업 · 기술 세션 목록                        |
 | `content/groups.json`   | 지역·주제별 모임 목록                        |
 | `content/qna.json`      | 자주 묻는 질문                               |
 | `content/partners.json` | 협업 · 후원 파트너                           |
+
+`site.json` 의 `platforms` 는 히어로의 플랫폼 칩, 푸터의 Connect, `/links/` 페이지가 함께 씁니다.
+적힌 순서대로 화면에 나오고, `purpose` 는 칩에 그대로 보이는 한 줄 설명입니다.
+주소가 바뀌면 이 한 곳만 고치면 됩니다.
 
 각 파일의 형식은 `src/shared/content/schema.ts` 에 정의되어 있습니다.
 형식이 맞지 않으면 **빌드가 실패하면서 어디가 잘못됐는지 알려줍니다.**

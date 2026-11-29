@@ -13,6 +13,8 @@ import type {
   EventContent,
   GroupContent,
   PartnerContent,
+  PlatformContent,
+  PlatformId,
   QnAContent,
   SiteContent,
 } from './schema'
@@ -21,6 +23,11 @@ export const site = siteJson as unknown as SiteContent
 export const groups = groupsJson as unknown as GroupContent[]
 export const qnaList = qnaJson as unknown as QnAContent[]
 export const partners = partnersJson as unknown as PartnerContent[]
+
+/** site.json 의 platforms 를 적힌 순서대로 펼친 목록 */
+export const platformList = (
+  Object.entries(site.platforms) as [PlatformId, PlatformContent][]
+).map(([id, platform]) => ({ id, ...platform }))
 
 export const events = (eventsJson as unknown as EventContent[])
   .slice()
@@ -71,6 +78,8 @@ export type {
   EventContent,
   GroupContent,
   PartnerContent,
+  PlatformContent,
+  PlatformId,
   QnAContent,
   SiteContent,
 }
