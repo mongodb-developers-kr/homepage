@@ -42,11 +42,20 @@ export default {
           DEFAULT: themed('line'),
           strong: themed('line-strong'),
         },
-        /** 주요 버튼 */
+        /** primary 버튼 (화면당 하나) */
         action: {
           DEFAULT: themed('action'),
           hover: themed('action-hover'),
           fg: themed('action-fg'),
+          'hover-fg': themed('action-hover-fg'),
+        },
+        /** secondary 버튼 (어두운 기본 배경) */
+        control: {
+          DEFAULT: themed('control'),
+          hover: themed('control-hover'),
+          fg: themed('control-fg'),
+          line: themed('control-line'),
+          'line-hover': themed('control-line-hover'),
         },
       },
       fontFamily: {

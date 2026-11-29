@@ -15,17 +15,18 @@ export const PlatformLinks = () => (
         return (
           <li
             key={platform.id}
-            className="basis-[calc(50%-0.375rem)] sm:basis-[calc(33.333%-0.5rem)] lg:basis-[calc(20%-0.6rem)]"
+            // 모바일 2열에서 마지막 칩이 혼자 남으면 한 줄을 다 씁니다.
+            className="basis-[calc(50%-0.375rem)] max-sm:[&:last-child:nth-child(odd)]:basis-full sm:basis-[calc(33.333%-0.5rem)] lg:basis-[calc(20%-0.6rem)]"
           >
             <a
               href={platform.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex h-full items-center gap-3 rounded-xl border border-line bg-fg/5 px-4 py-3 text-left transition-colors hover:border-accent/60 hover:bg-accent/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
+              className="group flex h-full min-h-16 items-center gap-3 rounded-2xl border border-line-strong bg-surface-raised px-4 py-3 text-left transition-[background-color,border-color,transform] duration-150 hover:border-accent hover:bg-control active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
             >
-              <Icon size={20} aria-hidden className="flex-shrink-0 text-accent" />
+              <Icon size={24} aria-hidden className="flex-shrink-0 text-accent" />
               <span className="min-w-0">
-                <span className="block text-sm font-semibold text-fg">
+                <span className="block font-semibold text-fg">
                   {platform.label}
                 </span>
                 <span className="block text-xs text-fg-muted break-keep">

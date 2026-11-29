@@ -16,7 +16,7 @@ export const sectionStyles = {
   transparent: 'relative isolate py-20 bg-surface',
   
   /** 헤더용 섹션 */
-  header: 'fixed top-0 left-0 right-0 z-50 bg-surface/80 backdrop-blur-md border-b border-line',
+  header: 'fixed top-0 left-0 right-0 z-50 bg-surface border-b border-line',
 } as const
 
 export const linkStyles = {

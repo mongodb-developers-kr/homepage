@@ -33,8 +33,7 @@ export const Partners = () => {
           <LinkButton
             href={site.links.partnershipForm}
             external
-            variant="outline"
-            className="w-fit bg-surface-raised text-fg hover:bg-action hover:text-action-fg hover:border-accent"
+            variant="secondary"
           >
             협업·후원 제안하기
           </LinkButton>

@@ -43,7 +43,7 @@ const Details = ({ event }: { event: EventContent }) => {
           href={event.link}
           external
           size="lg"
-          className="w-full gap-2"
+          className="w-full"
         >
           {event.linkLabel}
           <FiArrowUpRight size={20} aria-hidden />
@@ -56,7 +56,7 @@ const Details = ({ event }: { event: EventContent }) => {
           <LinkButton
             href={site.platforms.luma.url}
             external
-            className="w-full gap-2"
+            className="w-full"
           >
             Luma에서 구독하고 알림 받기
             <FiArrowUpRight size={18} aria-hidden />
@@ -103,15 +103,14 @@ const Empty = () => (
       일정이 확정되면 Luma와 Slack에서 가장 먼저 안내드립니다.
     </p>
     <div className="flex flex-col gap-3 sm:flex-row">
-      <LinkButton href={site.platforms.luma.url} external className="gap-2">
+      <LinkButton href={site.platforms.luma.url} external>
         <FiCalendar size={18} aria-hidden />
         Luma에서 구독하기
       </LinkButton>
       <LinkButton
         href={site.platforms.slack.url}
         external
-        variant="ghost"
-        className="gap-2"
+        variant="secondary"
       >
         Slack 워크스페이스 가입하기
       </LinkButton>

@@ -29,16 +29,14 @@ export const QnA = () => {
             <LinkButton
               href={site.links.questionForm}
               external
-              variant="outline"
-              className="w-fit bg-surface-raised text-fg hover:bg-action hover:text-action-fg hover:border-accent"
+              variant="secondary"
             >
               질문 폼 작성하기
             </LinkButton>
             <LinkButton
               href={site.links.slackQuestions}
               external
-              variant="ghost"
-              className="w-fit"
+              variant="secondary"
             >
               Slack #질문 채널에서 바로 묻기
             </LinkButton>

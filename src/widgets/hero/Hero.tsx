@@ -1,33 +1,7 @@
-import {
-  type EventContent,
-  getEventStatus,
-  heldEventCount,
-  nextEvent,
-  site,
-} from '@shared/content'
+import { heldEventCount, site } from '@shared/content'
 import { Braces, Punct } from '@shared/ui/Braces'
-import { LinkButton } from '@shared/ui/Button'
-import { FiArrowRight, FiCalendar, FiMessageSquare } from 'react-icons/fi'
 import { HeroBands } from './ui/HeroBands'
 import { PlatformLinks } from './ui/PlatformLinks'
-
-/** 지금 신청할 수 있는 다음 행사. 있으면 히어로의 첫 번째 버튼이 신청 버튼이 됩니다. */
-const registrableEvent: (EventContent & { link: string }) | undefined =
-  nextEvent?.link && getEventStatus(nextEvent) === 'open'
-    ? { ...nextEvent, link: nextEvent.link }
-    : undefined
-
-const SlackJoinButton = ({ primary }: { primary: boolean }) => (
-  <LinkButton
-    href={site.platforms.slack.url}
-    external
-    variant={primary ? 'primary' : 'ghost'}
-    className={primary ? 'gap-2 font-bold' : 'gap-2'}
-  >
-    <FiMessageSquare size={20} />
-    Slack 워크스페이스 가입하기
-  </LinkButton>
-)
 
 export const Hero = () => {
   return (
@@ -52,30 +26,6 @@ export const Hero = () => {
           <p className="text-sm md:text-base text-fg-muted leading-relaxed">
             {site.activityNote}
           </p>
-        </div>
-
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          {registrableEvent ? (
-            <>
-              <LinkButton
-                href={registrableEvent.link}
-                external
-                className="gap-2 font-bold"
-              >
-                <FiCalendar size={20} />
-                {registrableEvent.linkLabel}
-              </LinkButton>
-              <SlackJoinButton primary={false} />
-            </>
-          ) : (
-            <>
-              <SlackJoinButton primary />
-              <LinkButton href="#events" variant="ghost" className="gap-2">
-                지난 행사 보기
-                <FiArrowRight size={18} />
-              </LinkButton>
-            </>
-          )}
         </div>
 
         {/* 예전 통계 섹션을 한 줄로 줄였습니다. 행사 수는 이미 열린 행사만 셉니다. */}

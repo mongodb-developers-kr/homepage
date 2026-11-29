@@ -1,5 +1,4 @@
 import { groups } from '@shared/content'
-import { cn } from '@shared/lib/utils'
 import { LinkButton } from '@shared/ui/Button'
 import { Card } from '@shared/ui/Card'
 import { FiMapPin, FiUser } from 'react-icons/fi'
@@ -36,11 +35,8 @@ export const GroupsGrid = () => {
             <LinkButton
               href={group.link}
               external
-              variant="outline"
-              className={cn(
-                'w-full border-line hover:bg-action hover:text-action-fg hover:border-accent',
-                group.status === 'active' ? 'text-accent' : 'text-fg-subtle',
-              )}
+              variant="secondary"
+              className="w-full"
             >
               {group.linkLabel ?? '모임 페이지 열기'}
             </LinkButton>

@@ -8,7 +8,7 @@ const NAV_ITEMS = [
   // { id: 'groups', label: 'Groups' },
   { id: 'events', label: 'Events' },
   { id: 'join', label: 'Join' },
-  { id: 'qna', label: 'Q & A' },
+  { id: 'qna', label: 'FAQ' },
   { id: 'partners', label: 'Partners' },
 ]
 
@@ -52,7 +52,7 @@ export const Header = () => {
   }
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-surface/80 backdrop-blur-md border-b border-line">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-surface border-b border-line">
       <div className="container mx-auto px-4 h-20 flex items-center justify-between">
         <button
           onClick={scrollToTop}
@@ -97,7 +97,7 @@ export const Header = () => {
       {isMenuOpen && (
         <nav
           id="mobile-nav"
-          className="md:hidden border-t border-line bg-surface/95 backdrop-blur-md"
+          className="md:hidden border-t border-line bg-surface"
         >
           <ul className="container mx-auto px-4 py-2">
             {NAV_ITEMS.map((item) => (

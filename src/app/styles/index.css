@@ -20,9 +20,17 @@
     --accent: 0 237 100; /* #00ED64 spring */
     --line: 28 45 56; /* #1C2D38 */
     --line-strong: 61 79 88; /* #3D4F58 */
+    /* primary 버튼: spring → hover 시 lime (덱의 spring→lime 흐름) */
     --action: 0 237 100;
-    --action-hover: 0 214 90; /* #00D65A */
+    --action-hover: 177 255 5; /* #B1FF05 lime, slate 글자 14.1:1 */
     --action-fg: 0 30 43;
+    --action-hover-fg: 0 30 43;
+    /* secondary 버튼: 어두운 기본 배경 */
+    --control: 2 52 48; /* #023430 evergreen, 흰 글자 13.7:1 */
+    --control-hover: 0 104 74; /* #00684A forest, 흰 글자 6.8:1 */
+    --control-fg: 255 255 255;
+    --control-line: 0 104 74;
+    --control-line-hover: 0 237 100;
     color-scheme: dark;
   }
 
@@ -37,8 +45,15 @@
     --line: 232 237 235; /* #E8EDEB */
     --line-strong: 193 199 198; /* #C1C7C6 */
     --action: 0 237 100;
-    --action-hover: 0 214 90;
+    --action-hover: 177 255 5;
     --action-fg: 0 30 43;
+    --action-hover-fg: 0 30 43;
+    /* 밝은 배경 위의 어두운 버튼 */
+    --control: 0 30 43; /* slate */
+    --control-hover: 0 104 74; /* forest */
+    --control-fg: 255 255 255;
+    --control-line: 0 30 43;
+    --control-line-hover: 0 104 74;
     color-scheme: light;
   }
 
@@ -52,9 +67,17 @@
     --accent: 0 30 43;
     --line: 0 163 92; /* #00A35C */
     --line-strong: 2 52 48;
+    /* spring 배경에서는 primary 가 뒤집힙니다: slate 배경 + spring 글자 */
     --action: 0 30 43;
-    --action-hover: 17 39 51;
+    /* hover 는 다른 테마와 같이 lime 으로 바뀌고 글자는 slate 로 뒤집힙니다 (14.1:1) */
+    --action-hover: 177 255 5;
     --action-fg: 0 237 100;
+    --action-hover-fg: 0 30 43;
+    --control: 113 246 186; /* #71F6BA */
+    --control-hover: 253 255 245; /* mist */
+    --control-fg: 0 30 43;
+    --control-line: 2 52 48;
+    --control-line-hover: 0 30 43;
     color-scheme: light;
   }
 
